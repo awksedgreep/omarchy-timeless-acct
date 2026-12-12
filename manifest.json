@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "awksedgreep.timeless-acct",
+  "name": "Timeless",
+  "version": "0.1.0",
+  "author": "awksedgreep",
+  "license": "MIT",
+  "description": "A top with a time machine: what this computer is doing now, and what it was doing then, from timeless-acct. Starts and stops its recording.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "Panel.qml" },
+  "barWidget": {
+    "displayName": "Timeless",
+    "description": "Processes, units, jobs and exits, now and at any moment timeless-acct has recorded, with a switch for its recording.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "command": "timeless-acct",
+      "service": "timeless-acct.service",
+      "refreshIntervalSec": 2,
+      "checkIntervalSec": 30,
+      "showCommands": false
+    },
+    "schema": [
+      { "key": "command", "type": "string", "label": "timeless-acct command", "defaultValue": "timeless-acct", "description": "The program to run: a name on the PATH, or a path. It needs the feed command." },
+      { "key": "service", "type": "string", "label": "Service", "defaultValue": "timeless-acct.service", "description": "The system service the switch starts and stops." },
+      { "key": "refreshIntervalSec", "type": "integer", "label": "Refresh interval (seconds)", "min": 1, "max": 60, "step": 1, "defaultValue": 2, "description": "How often now is read while the panel is open. Nothing is read while it is closed." },
+      { "key": "checkIntervalSec", "type": "integer", "label": "Check the service every (seconds)", "min": 5, "max": 3600, "step": 5, "defaultValue": 30, "description": "How often the bar icon looks whether the service is running." },
+      { "key": "showCommands", "type": "boolean", "label": "Show full command lines", "defaultValue": false, "description": "Show what exits and jobs ran in full, not only its name. Command lines may have passwords and tokens in them." }
+    ]
+  }
+}
